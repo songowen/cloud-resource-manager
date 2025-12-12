@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install frontend deps
+        working-directory: frontend
+        run: npm install
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+
+      - name: Install backend deps
+        working-directory: backend
+        run: npm install
+
+      - name: Backend checks
+        working-directory: backend
+        run: |
+          npm run build
+          # npm run lint 또는 npm test 등을 여기 추가 가능
+
+      # 추후 Docker 이미지 빌드/푸시 단계 예시
+      # - name: Build images
+      #   run: docker compose build
+
+

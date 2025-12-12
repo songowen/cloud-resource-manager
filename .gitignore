@@ -1,0 +1,32 @@
+# Node / general
+node_modules
+npm-debug.log*
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+.DS_Store
+
+# Env
+.env
+*.local
+
+# Builds
+dist
+coverage
+
+# Logs
+logs
+*.log
+
+# Vite/Cache
+.vite
+.cache
+**/.idea
+**/.vscode
+**/.pnpm-store
+
+# Docker
+*.pid
+*.tar
+
+
