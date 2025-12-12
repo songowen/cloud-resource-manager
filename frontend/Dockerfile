@@ -1,14 +1,21 @@
-# 프론트엔드 빌드 후 정적 파일 서빙
+# build stage
 FROM node:20-alpine AS build
 WORKDIR /app
+
+ARG VITE_API_BASE_URL
+ARG VITE_STATS_POLL_MS
+
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+ENV VITE_STATS_POLL_MS=$VITE_STATS_POLL_MS
+
 COPY package*.json ./
 RUN npm install
 COPY . .
 RUN npm run build
 
-FROM nginx:1.27-alpine AS runtime
+# runtime stage
+FROM nginx:1.27-alpine
 COPY --from=build /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
-
-
