@@ -33,8 +33,7 @@ jobs:
       - name: Install dependencies
         working-directory: ./frontend
         run: |
-          npm ci
-          npm install --no-save --no-audit --no-fund
+          npm ci || npm install
       
       - name: Lint
         working-directory: ./frontend
