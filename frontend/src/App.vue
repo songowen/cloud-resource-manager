@@ -2,11 +2,13 @@
   <div class="app-shell">
     <header class="app-header">
       <div class="branding">
-        <span class="dot"></span>
+        <span class="dot" />
         <h1>Cloud Resource Manager</h1>
       </div>
       <nav>
-        <RouterLink to="/">Instances</RouterLink>
+        <RouterLink to="/">
+          Instances
+        </RouterLink>
       </nav>
     </header>
 

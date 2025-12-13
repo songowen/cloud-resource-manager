@@ -33,14 +33,32 @@ onMounted(load);
     <header class="card-header">
       <div>
         <h2>인스턴스 목록</h2>
-        <p class="sub">Docker 컨테이너를 클라우드 리소스처럼 관리하세요.</p>
+        <p class="sub">
+          Docker 컨테이너를 클라우드 리소스처럼 관리하세요.
+        </p>
       </div>
-      <button class="button" :disabled="loading" @click="load">새로고침</button>
+      <button
+        class="button"
+        :disabled="loading"
+        @click="load"
+      >
+        새로고침
+      </button>
     </header>
 
-    <div v-if="error" class="error">{{ error }}</div>
-    <div v-else-if="loading">불러오는 중...</div>
-    <table v-else class="table">
+    <div
+      v-if="error"
+      class="error"
+    >
+      {{ error }}
+    </div>
+    <div v-else-if="loading">
+      불러오는 중...
+    </div>
+    <table
+      v-else
+      class="table"
+    >
       <thead>
         <tr>
           <th>Name</th>
@@ -50,16 +68,29 @@ onMounted(load);
         </tr>
       </thead>
       <tbody>
-        <tr v-for="item in instances" :key="item.id">
+        <tr
+          v-for="item in instances"
+          :key="item.id"
+        >
           <td>{{ item.name }}</td>
           <td>{{ item.image }}</td>
           <td>{{ item.status }}</td>
           <td>
-            <button class="button secondary" @click="openDetail(item.id)">상세보기</button>
+            <button
+              class="button secondary"
+              @click="openDetail(item.id)"
+            >
+              상세보기
+            </button>
           </td>
         </tr>
         <tr v-if="instances.length === 0">
-          <td colspan="4" class="empty">컨테이너가 없습니다.</td>
+          <td
+            colspan="4"
+            class="empty"
+          >
+            컨테이너가 없습니다.
+          </td>
         </tr>
       </tbody>
     </table>

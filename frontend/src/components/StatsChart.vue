@@ -58,7 +58,10 @@ watchEffect(() => chartData.value);
 </script>
 
 <template>
-  <Line :data="chartData" :options="chartOptions" />
+  <Line
+    :data="chartData"
+    :options="chartOptions"
+  />
 </template>
 
 

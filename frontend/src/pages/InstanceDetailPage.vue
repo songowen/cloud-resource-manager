@@ -118,42 +118,101 @@ const memData = computed(() => statsHistory.value.map((s) => s.mem));
     <section class="card">
       <header class="card-header">
         <div>
-          <p class="eyebrow">Instance</p>
+          <p class="eyebrow">
+            Instance
+          </p>
           <h2>{{ instance?.name ?? instanceId }}</h2>
-          <p class="muted">{{ instance?.image }}</p>
+          <p class="muted">
+            {{ instance?.image }}
+          </p>
         </div>
         <div class="actions">
-          <button class="button secondary" :disabled="loading" @click="handleAction('start')">START</button>
-          <button class="button secondary" :disabled="loading" @click="handleAction('stop')">STOP</button>
-          <button class="button danger" :disabled="loading" @click="handleAction('remove')">REMOVE</button>
+          <button
+            class="button secondary"
+            :disabled="loading"
+            @click="handleAction('start')"
+          >
+            START
+          </button>
+          <button
+            class="button secondary"
+            :disabled="loading"
+            @click="handleAction('stop')"
+          >
+            STOP
+          </button>
+          <button
+            class="button danger"
+            :disabled="loading"
+            @click="handleAction('remove')"
+          >
+            REMOVE
+          </button>
         </div>
       </header>
-      <div v-if="loading">불러오는 중...</div>
+      <div v-if="loading">
+        불러오는 중...
+      </div>
       <div v-else>
         <p>Status: {{ instance?.status ?? '알 수 없음' }}</p>
         <p>ID: {{ instanceId }}</p>
       </div>
-      <p v-if="error" class="error">{{ error }}</p>
+      <p
+        v-if="error"
+        class="error"
+      >
+        {{ error }}
+      </p>
     </section>
 
     <section class="card">
       <header class="card-header">
         <h3>리소스 모니터링</h3>
-        <button class="button secondary" :disabled="statsLoading" @click="loadStats">즉시 업데이트</button>
+        <button
+          class="button secondary"
+          :disabled="statsLoading"
+          @click="loadStats"
+        >
+          즉시 업데이트
+        </button>
       </header>
-      <div v-if="statsHistory.length === 0">스탯 데이터가 없습니다.</div>
-      <StatsChart v-else :labels="labels" :cpuData="cpuData" :memData="memData" />
+      <div v-if="statsHistory.length === 0">
+        스탯 데이터가 없습니다.
+      </div>
+      <StatsChart
+        v-else
+        :labels="labels"
+        :cpu-data="cpuData"
+        :mem-data="memData"
+      />
     </section>
 
     <section class="card">
       <header class="card-header">
         <h3>최근 로그 (50줄)</h3>
-        <button class="button secondary" :disabled="logLoading" @click="loadLogs">새로고침</button>
+        <button
+          class="button secondary"
+          :disabled="logLoading"
+          @click="loadLogs"
+        >
+          새로고침
+        </button>
       </header>
-      <div class="logs" v-if="logs.length">
-        <pre v-for="(line, idx) in logs" :key="idx">{{ line }}</pre>
+      <div
+        v-if="logs.length"
+        class="logs"
+      >
+        <pre
+          v-for="(line, idx) in logs"
+          :key="idx"
+        >{{ line }}</pre>
       </div>
-      <div v-else class="muted">로그가 없습니다.</div>
+      <div
+        v-else
+        class="muted"
+      >
+        로그가 없습니다.
+      </div>
     </section>
   </div>
 </template>
