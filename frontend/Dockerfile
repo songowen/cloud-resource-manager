@@ -9,7 +9,8 @@ ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 ENV VITE_STATS_POLL_MS=$VITE_STATS_POLL_MS
 
 COPY package*.json ./
-RUN npm install
+RUN npm install && \
+    npm install @rollup/rollup-linux-x64-musl --save-optional --force || true
 COPY . .
 RUN npm run build
 
