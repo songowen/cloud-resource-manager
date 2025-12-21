@@ -45,17 +45,29 @@ Docker 환경에서 실행 중인 컨테이너 상태를 조회하고 모니터�
 ---
 
 ## 🧱 시스템 아키텍처
-[ Client Browser ]
-|
-| HTTPS (443)
-v
-[ Nginx Reverse Proxy ]
-|
-| /        → Frontend Container (Nginx :80)
-| /api/*   → Backend Container (Node.js :3000)
-v
-[ Docker Containers ]
+### 전체 흐름
 
+Client → Nginx → Docker Containers
+```
+┌────────────────────┐
+│   Client Browser   │
+│ (PC / Mobile Web)  │
+└─────────┬──────────┘
+          │ HTTPS (443)
+          ▼
+┌──────────────────────────┐
+│   Nginx Reverse Proxy    │
+│ (SSL Termination + Route)│
+└─────────┬─────────┬──────┘
+          │         │
+          │ /       │ /api/*
+          ▼         ▼
+┌────────────────┐  ┌────────────────┐
+│ Frontend       │  │ Backend        │
+│ Nginx :80      │  │ Node.js :3000  │
+│ (Vue Build)    │  │ Docker CLI     │
+└────────────────┘  └────────────────┘
+```
 - 외부 요청은 HTTPS(443)로 수신
 - Nginx가 요청 경로에 따라 프론트엔드 / 백엔드로 라우팅
 - 내부 통신은 `127.0.0.1` 기반 로컬 네트워크 사용
